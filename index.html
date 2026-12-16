@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f1">
+  <title>PranceBlithe — Make today yours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f1;
+      --white: #fffefa;
+      --ink: #20302b;
+      --muted: #78827b;
+      --line: #e5e9df;
+      --green: #2f684d;
+      --green-soft: #e5eee4;
+      --orange: #e98658;
+      --yellow: #f5d774;
+      --shadow: 0 16px 44px rgb(46 61 46 / 7%);
+      font-family: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; max-width: 1440px; margin: auto; }
+    .rail { display: flex; flex-direction: column; padding: 29px 19px 22px; border-right: 1px solid var(--line); background: #f9faf5; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 7px; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--green); color: white; font-size: 19px; }
+    .brand-name { font-family: Fraunces, Georgia, serif; font-size: 20px; }
+    .nav-label { margin: 53px 8px 12px; color: #a0a9a0; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .nav-link { display: flex; align-items: center; gap: 12px; min-height: 42px; margin: 2px 0; padding: 0 11px; border-radius: 8px; color: #68756c; font-size: 13px; font-weight: 600; }
+    .nav-link.active { background: var(--green-soft); color: var(--green); }
+    .nav-icon { display: grid; width: 18px; place-items: center; font-size: 16px; }
+    .rail-bottom { margin-top: auto; padding: 15px 12px 5px; }
+    .quote { margin: 0; color: #65756a; font-family: Fraunces, Georgia, serif; font-size: 16px; line-height: 1.45; }
+    .quote-by { margin: 10px 0 0; color: #9aa39a; font-size: 10px; }
+    main { min-width: 0; padding: 29px clamp(22px, 5vw, 65px) 42px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 43px; }
+    .date-label { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .avatar { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid #f1c8ad; border-radius: 50%; background: #f8e6d9; color: #9c573a; font-size: 12px; font-weight: 700; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: clamp(32px, 4vw, 47px); font-weight: 500; line-height: 1.12; }
+    .welcome-note { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .day-count { flex: 0 0 auto; padding: 10px 13px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: #65756a; font-size: 11px; font-weight: 600; }
+    .day-count strong { margin-right: 5px; color: var(--green); }
+    .banner { position: relative; display: flex; min-height: 177px; align-items: center; overflow: hidden; margin-bottom: 22px; padding: 25px 31px; border-radius: 10px; background: #dce8d6 url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85") center 54% / cover; box-shadow: var(--shadow); }
+    .banner::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 57 43 / 78%), rgb(29 57 43 / 34%) 58%, rgb(29 57 43 / 4%)); content: ""; }
+    .banner-copy { position: relative; max-width: 400px; color: white; }
+    .banner-copy span { color: #f4d88b; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .banner-copy h2 { margin: 8px 0 6px; font-family: Fraunces, Georgia, serif; font-size: 27px; font-weight: 500; }
+    .banner-copy p { margin: 0; color: rgb(255 255 255 / 84%); font-size: 12px; line-height: 1.6; }
+    .columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .85fr); gap: 19px; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: 9px; background: var(--white); box-shadow: 0 7px 22px rgb(46 61 46 / 3%); }
+    .tasks-panel { padding: 21px 22px 18px; }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .panel-heading h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 500; }
+    .task-progress { color: var(--muted); font-size: 11px; }
+    .progress-track { height: 4px; overflow: hidden; margin: 15px 0 13px; border-radius: 4px; background: #edf0e9; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width 180ms ease; }
+    .task-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+    .task-row { display: flex; min-height: 46px; align-items: center; gap: 11px; border-bottom: 1px solid #f0f1eb; }
+    .task-check { display: grid; width: 19px; height: 19px; flex: 0 0 auto; place-items: center; border: 1px solid #cbd4c8; border-radius: 6px; background: transparent; color: white; cursor: pointer; }
+    .task-row.done .task-check { border-color: var(--green); background: var(--green); }
+    .task-text { flex: 1; color: #3f4b43; font-size: 12px; line-height: 1.4; }
+    .task-row.done .task-text { color: #9ba39b; text-decoration: line-through; }
+    .task-delete { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #9da69d; cursor: pointer; font-size: 17px; opacity: 0; }
+    .task-row:hover .task-delete, .task-delete:focus-visible { opacity: 1; }
+    .task-delete:hover { background: #f7ece6; color: #a85942; }
+    .add-task { display: flex; gap: 8px; margin-top: 14px; }
+    .add-task input { width: 100%; min-width: 0; height: 37px; padding: 0 11px; border: 1px solid var(--line); border-radius: 7px; outline: 0; background: #fff; color: var(--ink); font-size: 11px; }
+    .add-task input:focus { border-color: #93af94; box-shadow: 0 0 0 3px rgb(47 104 77 / 8%); }
+    .add-task input::placeholder { color: #a5ada5; }
+    .add-task button { width: 38px; height: 37px; flex: 0 0 auto; border: 0; border-radius: 7px; background: var(--green); color: white; cursor: pointer; font-size: 21px; line-height: 1; }
+    .side-stack { display: grid; gap: 19px; }
+    .mood-panel { padding: 20px; }
+    .mood-panel h2, .focus-panel h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 500; }
+    .mood-panel p { margin: 5px 0 14px; color: var(--muted); font-size: 11px; }
+    .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .mood { display: grid; min-width: 0; height: 52px; place-items: center; border: 1px solid transparent; border-radius: 7px; background: #f6f7f2; cursor: pointer; font-size: 21px; transition: background 130ms ease, transform 130ms ease; }
+    .mood:hover { transform: translateY(-2px); }
+    .mood.selected { border-color: #b7cdb5; background: var(--green-soft); }
+    .mood-caption { display: flex; justify-content: space-between; margin-top: 6px; color: #9aa39a; font-size: 9px; }
+    .mood-saved { min-height: 14px; margin: 9px 0 0 !important; color: var(--green) !important; font-size: 10px !important; }
+    .focus-panel { padding: 20px; }
+    .focus-top { display: flex; align-items: center; justify-content: space-between; }
+    .focus-badge { padding: 5px 8px; border-radius: 5px; background: #fff1df; color: #a86a35; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+    .timer { margin: 14px 0 13px; color: var(--green); font-size: 39px; font-weight: 600; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+    .timer-actions { display: flex; gap: 8px; }
+    .timer-actions button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: white; cursor: pointer; font-size: 10px; font-weight: 700; }
+    .timer-actions .timer-start { border-color: var(--green); background: var(--green); color: white; }
+    .focus-hint { margin: 12px 0 0; color: #99a199; font-size: 10px; }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 66px minmax(0, 1fr); }
+      .rail { align-items: center; padding-inline: 8px; }
+      .brand { padding: 0; }
+      .brand-name, .nav-label, .nav-link span:not(.nav-icon), .quote, .quote-by { display: none; }
+      .nav-link { width: 42px; justify-content: center; padding: 0; }
+      .nav-icon { font-size: 18px; }
+      .rail-bottom { padding-inline: 0; }
+    }
+    @media (max-width: 680px) {
+      .app { display: block; padding-bottom: 62px; }
+      .rail { position: fixed; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; height: 56px; flex-direction: row; justify-content: space-around; padding: 5px 14px; border-top: 1px solid var(--line); border-right: 0; background: #fbfcf8; }
+      .brand, .rail-bottom { display: none; }
+      .nav-label { display: none; }
+      .nav-link { display: grid; width: 50px; height: 45px; min-height: 0; margin: 0; }
+      main { padding: 22px 17px 30px; }
+      .topbar { margin-bottom: 29px; }
+      .welcome { align-items: start; }
+      .day-count { display: none; }
+      .banner { min-height: 160px; padding: 21px; background-position: 55% center; }
+      .banner-copy h2 { font-size: 24px; }
+      .columns { grid-template-columns: 1fr; }
+      .side-stack { grid-template-columns: 1fr; }
+      .task-delete { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="Main navigation">
+      <a class="brand" href="#today" aria-label="PranceBlithe home"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-name">pranceblithe</span></a>
+      <p class="nav-label">Your space</p>
+      <div class="nav-link active" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Today</span></div>
+      <div class="nav-link"><span class="nav-icon" aria-hidden="true">◷</span><span>Routines</span></div>
+      <div class="nav-link"><span class="nav-icon" aria-hidden="true">▤</span><span>Notes</span></div>
+      <div class="rail-bottom"><p class="quote">“Almost everything will work again if you unplug it for a few minutes.”</p><p class="quote-by">ANNE LAMOTT</p></div>
+    </aside>
+    <main id="today">
+      <header class="topbar"><div class="date-label" id="today-date"></div><div class="avatar" aria-label="Your profile">PB</div></header>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div><p class="eyebrow">A little space for you</p><h1 id="welcome-title">Make today yours.</h1><p class="welcome-note">A few good things, at your own pace.</p></div>
+        <div class="day-count"><strong id="done-count">0 of 0</strong> little wins</div>
+      </section>
+      <section class="banner" aria-label="Daily inspiration">
+        <div class="banner-copy"><span>Your daily reminder</span><h2>Small steps still move you.</h2><p>You don’t need to do it all. Just the next kind thing.</p></div>
+      </section>
+      <div class="columns">
+        <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+          <div class="panel-heading"><h2 id="tasks-heading">Today's little list</h2><span class="task-progress" id="task-progress">A fresh start</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+          <ul class="task-list" id="task-list" aria-live="polite"></ul>
+          <form class="add-task" id="add-task-form"><input id="task-input" type="text" maxlength="90" placeholder="Add something small..." aria-label="New task"><button type="submit" aria-label="Add task" title="Add task">+</button></form>
+        </section>
+        <div class="side-stack">
+          <section class="panel mood-panel" aria-labelledby="mood-heading">
+            <h2 id="mood-heading">How are you, really?</h2><p>Check in with yourself today.</p>
+            <div class="moods" role="group" aria-label="Choose your mood">
+              <button class="mood" type="button" data-mood="rough" aria-label="Rough" aria-pressed="false">😔</button>
+              <button class="mood" type="button" data-mood="low" aria-label="A little low" aria-pressed="false">😕</button>
+              <button class="mood" type="button" data-mood="okay" aria-label="Okay" aria-pressed="false">😐</button>
+              <button class="mood" type="button" data-mood="good" aria-label="Good" aria-pressed="false">🙂</button>
+              <button class="mood" type="button" data-mood="bright" aria-label="Bright" aria-pressed="false">😄</button>
+            </div>
+            <div class="mood-caption"><span>Not great</span><span>Feeling good</span></div>
+            <p class="mood-saved" id="mood-saved" aria-live="polite"></p>
+          </section>
+          <section class="panel focus-panel" aria-labelledby="focus-heading">
+            <div class="focus-top"><h2 id="focus-heading">A moment of focus</h2><span class="focus-badge">Just for now</span></div>
+            <div class="timer" id="timer" role="timer" aria-live="off">25:00</div>
+            <div class="timer-actions"><button class="timer-start" id="timer-toggle" type="button">Start focus</button><button id="timer-reset" type="button">Reset</button></div>
+            <p class="focus-hint" id="focus-hint">One thing at a time. You've got this.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const starterTasks = [
+      { id: 1, text: "Take a slow breath before the day begins", done: false },
+      { id: 2, text: "Make a little progress on something that matters", done: false },
+      { id: 3, text: "Step outside for a few minutes", done: false }
+    ];
+    const taskStorageKey = "pranceblithe-tasks-v1";
+    const moodStorageKey = `pranceblithe-mood-${new Date().toLocaleDateString("en-CA")}`;
+    const moodNames = { rough: "rough", low: "a little low", okay: "okay", good: "good", bright: "bright" };
+    let tasks = loadTasks();
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function loadTasks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(taskStorageKey));
+        return Array.isArray(saved) ? saved : starterTasks.map(task => ({ ...task }));
+      } catch {
+        return starterTasks.map(task => ({ ...task }));
+      }
+    }
+
+    function saveTasks() {
+      try { localStorage.setItem(taskStorageKey, JSON.stringify(tasks)); } catch {}
+    }
+
+    function renderTasks() {
+      const taskList = document.getElementById("task-list");
+      taskList.replaceChildren();
+      tasks.forEach(task => {
+        const row = document.createElement("li");
+        row.className = `task-row${task.done ? " done" : ""}`;
+        const check = document.createElement("button");
+        check.className = "task-check";
+        check.type = "button";
+        check.setAttribute("aria-label", `${task.done ? "Mark incomplete" : "Complete"}: ${task.text}`);
+        check.setAttribute("aria-pressed", String(task.done));
+        check.textContent = task.done ? "✓" : "";
+        check.addEventListener("click", () => {
+          task.done = !task.done;
+          saveTasks();
+          renderTasks();
+        });
+        const text = document.createElement("span");
+        text.className = "task-text";
+        text.textContent = task.text;
+        const remove = document.createElement("button");
+        remove.className = "task-delete";
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove ${task.text}`);
+        remove.title = "Remove task";
+        remove.textContent = "×";
+        remove.addEventListener("click", () => {
+          tasks = tasks.filter(item => item.id !== task.id);
+          saveTasks();
+          renderTasks();
+        });
+        row.append(check, text, remove);
+        taskList.append(row);
+      });
+      const completed = tasks.filter(task => task.done).length;
+      const total = tasks.length;
+      const percent = total ? Math.round(completed / total * 100) : 0;
+      document.getElementById("done-count").textContent = `${completed} of ${total}`;
+      document.getElementById("task-progress").textContent = total === 0 ? "A fresh start" : completed === total ? "Lovely work" : `${percent}% of the way`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+      document.querySelector("[role='progressbar']").setAttribute("aria-valuenow", String(percent));
+    }
+
+    document.getElementById("add-task-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("task-input");
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.push({ id: Date.now(), text, done: false });
+      input.value = "";
+      saveTasks();
+      renderTasks();
+      input.focus();
+    });
+
+    document.querySelectorAll(".mood").forEach(button => {
+      button.addEventListener("click", () => {
+        const mood = button.dataset.mood;
+        document.querySelectorAll(".mood").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("selected", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        document.getElementById("mood-saved").textContent = `Thanks for checking in. You're feeling ${moodNames[mood]}.`;
+        try { localStorage.setItem(moodStorageKey, mood); } catch {}
+      });
+    });
+
+    function updateTimer() {
+      const minutes = Math.floor(timerSeconds / 60).toString().padStart(2, "0");
+      const seconds = (timerSeconds % 60).toString().padStart(2, "0");
+      document.getElementById("timer").textContent = `${minutes}:${seconds}`;
+    }
+
+    document.getElementById("timer-toggle").addEventListener("click", event => {
+      const button = event.currentTarget;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        button.textContent = "Resume focus";
+        return;
+      }
+      if (timerSeconds === 0) timerSeconds = 25 * 60;
+      button.textContent = "Pause";
+      document.getElementById("focus-hint").textContent = "You're doing enough. Keep going gently.";
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        updateTimer();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          button.textContent = "Start again";
+          document.getElementById("focus-hint").textContent = "A little focus, well spent. Take a breath.";
+        }
+      }, 1000);
+    });
+
+    document.getElementById("timer-reset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 25 * 60;
+      updateTimer();
+      document.getElementById("timer-toggle").textContent = "Start focus";
+      document.getElementById("focus-hint").textContent = "One thing at a time. You've got this.";
+    });
+
+    const now = new Date();
+    document.getElementById("today-date").textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(now);
+    renderTasks();
+    try {
+      const savedMood = localStorage.getItem(moodStorageKey);
+      const moodButton = document.querySelector(`.mood[data-mood="${savedMood}"]`);
+      if (moodButton) moodButton.click();
+    } catch {}
+  </script>
+</body>
+</html>
